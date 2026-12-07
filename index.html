@@ -29,78 +29,59 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/site.css">
 
-    <style>
-      body {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 15px;
-      }
-    </style>
   </head>
 
-  <body class="bg-white text-black antialiased">
-    <main class="mx-auto px-6 py-16" style="width: min(28rem, 90vw)">
+  <body class="antialiased">
+    <header class="site-header">
+      <nav class="nav-left">
+        <a href="index.html" aria-current="page">Data</a>
+        <a href="videos.html">Video</a>
+        <a href="writing.html">Writing</a>
+        <a href="photos.html">Captured</a>
+      </nav>
+      <h1><a class="logo" href="index.html">Amanda<br>Fernandez</a></h1>
+      <nav class="nav-right">
+        <a class="icon-link" href="https://www.linkedin.com/in/amanda-fernandez-b0356a250/" target="_blank">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="7" fill="#0a66c2" stroke="#111" stroke-width="2"/><text x="20" y="27.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#fff">in</text></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="icon-link" href="https://docs.google.com/document/d/1P8hC-WWcE69hRjr3RLwG0hY5iSD1E7iPp8gfOn5ew1g/edit?usp=sharing" target="_blank">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h15l7 7v25H10z" fill="#ffd84d" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M25 4v7h7" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M15 18h12M15 23h12M15 28h8" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Resume</span>
+        </a>
+        <a class="icon-link" href="mailto:rmf2196@columbia.edu">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="10" width="32" height="22" rx="3" fill="#ff6b9a" stroke="#111" stroke-width="2"/><path d="M5 12l15 11 15-11" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Email</span>
+        </a>
+      </nav>
+    </header>
 
-      <!-- Name -->
-      <h1 class="text-2xl font-bold mb-5">Amanda Fernandez</h1>
+    <main class="work-layout mx-auto px-6 pt-14 pb-16">
 
-      <!-- Bio -->
+      <!-- Bio (left column) -->
+      <aside class="intro">
       <p class="leading-relaxed mb-3">
         <span class="font-bold">Hello, World!</span>
       </p>
       <p class="leading-relaxed text-gray-700 text-justify">
-        I'm a multimedia journalist based in <span class="whitespace-nowrap">New York City</span>. I work with datasets, code, public records and cover community driven stories. I enjoy experimenting with different forms of storytelling, from data visualizations and interactive projects to video reporting.
+        I'm a journalist based in <span class="whitespace-nowrap">New York City</span>. I work with large datasets and find stories in the numbers. I enjoy experimenting with different forms of storytelling, from data visualizations and interactive projects to video reporting.
       </p>
+      <p class="leading-relaxed text-gray-700 text-justify mt-3">
+        Something exciting I am working on right now is curating and archiving a large dataset of Instagram Reels that played a significant role in student-led protests in India. The project is also an attempt to preserve a piece of contemporary political history that exists largely on social media.
+      </p>
+      </aside>
 
-      <!-- Divider -->
-      <hr class="border-gray-300 my-6">
-
-      <!-- Nav links -->
-      <nav class="flex flex-col items-center gap-4 mb-14 text-black">
-        <div class="flex flex-wrap gap-6 justify-center">
-          <a class="underline hover:text-gray-500" href="https://www.linkedin.com/in/amanda-fernandez-b0356a250/">LinkedIn</a>
-          <a class="underline hover:text-gray-500" href="https://docs.google.com/document/d/1P8hC-WWcE69hRjr3RLwG0hY5iSD1E7iPp8gfOn5ew1g/edit?usp=sharing" target="_blank">Resume</a>
-          <a class="underline hover:text-gray-500" href="mailto:rmf2196@columbia.edu">Email</a>
-        </div>
-        <a class="underline font-bold text-blue-500 hover:text-blue-700" href="photos.html">CAPTURED</a>
-      </nav>
-
-      <!-- Project cards -->
-      <div class="grid grid-cols-1 gap-6">
+      <!-- Project cards (right column) -->
+      <section>
+      <h2 class="page-title">Data</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12">
 
         <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
-href="https://www.youtube.com/watch?v=BQRdHXcnxcU&t=137s"
-          target="_blank"
-        >
-          <img alt="Ohio Voters Are Exhausted. Here's What They Want." src="ohio-voters-thumb.jpg"
-            class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug group-hover:underline">Ohio Voters Are Exhausted. Here's What They Want. — Real Patriotism with Terry Moran</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Video</span>
-          </div>
-          <div class="text-gray-600 leading-relaxed">Field-produced and researched an episode on what exhausted Ohio voters want ahead of Election Day.</div>
-        </a>
-
-        <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
-href="https://www.youtube.com/watch?v=AVgFliFJmLw&t=1371s"
-          target="_blank"
-        >
-          <img alt="The Fate of America Rests with the Lobster State" src="maine-thumb.jpg"
-            class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug group-hover:underline">The Fate of America Rests with the Lobster State — Real Patriotism with Terry Moran</div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Video</span>
-          </div>
-          <div class="text-gray-600 leading-relaxed">Field-produced and researched an episode on Maine's tight Senate race, which could decide control of Washington.</div>
-        </a>
-
-        <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
+          class="card block space-y-3 group"
 href="https://amandamiriamfernandez.github.io/Rent_Stabilization/"
-          target="_blank"
         >
           <img alt="Apartment 2L: How a New Yorker is living rent free because of broken, unchecked renting subsidy" src="rent-stabilization-map-thumb.png"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
@@ -113,9 +94,8 @@ href="https://amandamiriamfernandez.github.io/Rent_Stabilization/"
         </a>
 
         <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
+          class="card block space-y-3 group"
 href="https://amandamiriamfernandez.github.io/Housing_Rent_Burden/"
-          target="_blank"
         >
           <img alt="The Price of Staying in New York" src="rent-burden-thumb.png"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
@@ -129,9 +109,8 @@ href="https://amandamiriamfernandez.github.io/Housing_Rent_Burden/"
         </a>
 
         <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
+          class="card block space-y-3 group"
 href="https://amandamiriamfernandez.github.io/Cig_Tax/"
-          target="_blank"
         >
           <img alt="Up in Smoke: Cigarette Tax and Smuggling" src="cig-tax-thumb.png"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
@@ -145,9 +124,8 @@ href="https://amandamiriamfernandez.github.io/Cig_Tax/"
         </a>
 
         <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
+          class="card block space-y-3 group"
 href="https://amandamiriamfernandez.github.io/saffronties/"
-          target="_blank"
         >
           <img alt="Saffron Ties" src="saffronties-thumb.jpg"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
@@ -162,9 +140,8 @@ href="https://amandamiriamfernandez.github.io/saffronties/"
         </a>
 
         <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
+          class="card block space-y-3 group"
 href="https://amandamiriamfernandez.github.io/Motor_Vehicle_Crashes/"
-          target="_blank"
         >
           <img alt="Motor Vehicle Crashes" src="motor-crashes-thumb.jpg"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
@@ -177,10 +154,10 @@ href="https://amandamiriamfernandez.github.io/Motor_Vehicle_Crashes/"
           <div class="text-gray-600 leading-relaxed">Used Python and pandas to analyze New York State crash data to examine gender disparities in motor vehicle accidents. Data visualizations with ggplot and Datawrapper.</div>
         </a>
 
-        <div class="block space-y-3 border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4">
+        <div class="card block space-y-3">
           <img alt="India is getting complacent in its fight against polio: Data" src="graph.jpg"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug"><a class="hover:underline" href="https://www.thehindu.com/data/india-is-getting-complacent-in-its-fight-against-polio-data/article68578333.ece" target="_blank">India is getting complacent in its fight against polio: Data — The Hindu</a></div>
+          <div class="font-bold leading-snug"><a class="hover:underline" href="https://www.thehindu.com/data/india-is-getting-complacent-in-its-fight-against-polio-data/article68578333.ece">India is getting complacent in its fight against polio: Data — The Hindu</a></div>
           <div class="flex flex-wrap gap-2">
             <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Google Sheets</span>
             <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Tableau</span>
@@ -188,14 +165,14 @@ href="https://amandamiriamfernandez.github.io/Motor_Vehicle_Crashes/"
           </div>
           <div class="text-gray-600 leading-relaxed">Analyzed vaccination and surveillance data to show how India's urgency in fighting polio has waned, even as the risk of resurgence quietly grows.</div>
           <div class="flex gap-4 text-sm">
-            <a class="underline hover:text-gray-500" href="The%20Hindu%20Clip%202.pdf" target="_blank">PDF</a>
+            <a class="underline hover:text-gray-500" href="The%20Hindu%20Clip%202.pdf">PDF</a>
           </div>
         </div>
 
-        <div class="block space-y-3 border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4">
+        <div class="card block space-y-3">
           <img alt="Defying odds, more girls enter mechanical, civil, marine and mining engineering courses" src="engineering-graph.png"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug"><a class="hover:underline" href="https://www.thehindu.com/data/defying-odds-more-girls-enter-mechanical-civil-marine-and-mining-engineering-courses/article68577023.ece" target="_blank">Defying odds, more girls enter mechanical, civil, marine and mining engineering courses — The Hindu</a></div>
+          <div class="font-bold leading-snug"><a class="hover:underline" href="https://www.thehindu.com/data/defying-odds-more-girls-enter-mechanical-civil-marine-and-mining-engineering-courses/article68577023.ece">Defying odds, more girls enter mechanical, civil, marine and mining engineering courses — The Hindu</a></div>
           <div class="flex flex-wrap gap-2">
             <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Google Sheets</span>
             <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Tableau</span>
@@ -203,14 +180,14 @@ href="https://amandamiriamfernandez.github.io/Motor_Vehicle_Crashes/"
           </div>
           <div class="text-gray-600 leading-relaxed">Crunched enrollment data across thousands of colleges to uncover a quiet but steady rise of women entering the most male-dominated engineering disciplines.</div>
           <div class="flex gap-4 text-sm">
-            <a class="underline hover:text-gray-500" href="The%20Hindu%20Clip%201.pdf" target="_blank">PDF</a>
+            <a class="underline hover:text-gray-500" href="The%20Hindu%20Clip%201.pdf">PDF</a>
           </div>
         </div>
 
-        <div class="block space-y-3 border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4">
+        <div class="card block space-y-3">
           <img alt="Haryana and Punjab always dominate India's Olympic contingent" src="olympic2.png"
             class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug"><a class="hover:underline" href="https://www.thehindu.com/data/haryana-and-punjab-always-dominate-indias-olympic-contingent-data/article68487299.ece" target="_blank">Haryana and Punjab always dominate India's Olympic contingent — The Hindu</a></div>
+          <div class="font-bold leading-snug"><a class="hover:underline" href="https://www.thehindu.com/data/haryana-and-punjab-always-dominate-indias-olympic-contingent-data/article68487299.ece">Haryana and Punjab always dominate India's Olympic contingent — The Hindu</a></div>
           <div class="flex flex-wrap gap-2">
             <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Google Sheets</span>
             <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">Tableau</span>
@@ -218,48 +195,18 @@ href="https://amandamiriamfernandez.github.io/Motor_Vehicle_Crashes/"
           </div>
           <div class="text-gray-600 leading-relaxed">Used historical data on India's Olympic teams to show how two states have consistently punched far above their weight in producing the country's top athletes.</div>
           <div class="flex gap-4 text-sm">
-            <a class="underline hover:text-gray-500" href="The%20Hindu%20Clip%203.pdf" target="_blank">PDF</a>
+            <a class="underline hover:text-gray-500" href="The%20Hindu%20Clip%203.pdf">PDF</a>
           </div>
         </div>
 
-        <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
-href="https://thewire.in/education/autonomy-a-rating-fail-to-mask-the-crisis-facing-madras-university"
-          target="_blank"
-        >
-          <img alt="Autonomy, A++ Rating Fail to Mask the Crisis Facing Madras University" src="madras.jpg"
-            class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug group-hover:underline">Autonomy, A++ Rating Fail to Mask the Crisis Facing Madras University — The Wire</div>
-          <div class="text-gray-600 leading-relaxed">Investigated financial and academic records to expose deep structural crises at one of India's oldest universities, hidden behind a prestigious accreditation rating.</div>
-        </a>
-
-        <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
-href="https://starofmysore.com/bikernis-riding-beyond-boundaries/"
-          target="_blank"
-        >
-          <img alt="Bikernis: Riding Beyond Boundaries" src="Bikernis.jpg"
-            class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug group-hover:underline">Bikernis: Riding Beyond Boundaries — Star of Mysore</div>
-          <div class="text-gray-600 leading-relaxed">Profiled a community of women motorcyclists defying gender norms on the road, exploring what drives them and the barriers they navigate.</div>
-        </a>
-
-        <a
-          class="block space-y-3 group border border-gray-200 hover:border-blue-500 hover:border-2 transition-colors rounded-md p-4"
-href="https://starofmysore.com/category/feature-articles/"
-          target="_blank"
-        >
-          <img alt="Gold in Gutters" src="gold-hunters-2.jpg"
-            class="w-full rounded object-cover bg-gray-100" style="aspect-ratio: 16/9;" />
-          <div class="font-bold leading-snug group-hover:underline">Gold in Gutters — Star of Mysore</div>
-          <div class="text-gray-600 leading-relaxed">Reported on a woman who earns her living sifting gold from the riverbed — part of a generations-old community of gold collectors who wade into the river daily, panning sediment by hand in hopes of finding traces of the precious metal.</div>
-        </a>
-
       </div>
-
-      <footer class="mt-14 pt-6 border-t border-gray-300 text-center text-gray-500 text-sm">
-      </footer>
+      </section>
 
     </main>
+
+    <footer class="site-footer">
+      <span>&copy; Amanda Fernandez 2026</span>
+      <span class="right">New York City</span>
+    </footer>
   </body>
 </html>
