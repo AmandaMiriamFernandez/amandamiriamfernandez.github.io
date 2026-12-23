@@ -176,3 +176,31 @@ a.card:hover img,
 .dark-page .text-gray-600 { color: #bdbdbd; }
 .dark-page .bg-gray-100 { background-color: #222; }
 .dark-page .text-gray-500 { color: #bdbdbd; }
+
+/* ---------- Page-opening animation (see scripts/network.js) ----------
+   A few faint lines glide along the grid, behind the page, once. */
+:root {
+  --glow: rgba(162, 89, 224, 0.2);   /* network lines on cream pages */
+}
+.dark-page {
+  --glow: rgba(255, 255, 255, 0.04); /* network lines on black pages */
+}
+
+/* The grid stays still, so the running lines stay on top of its lines.
+   "isolation" keeps the lines above the black background but behind the text. */
+body { background-attachment: fixed; isolation: isolate; }
+
+.fx-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;            /* behind the page content */
+  pointer-events: none;   /* clicks go through to the page */
+  transition: opacity 0.8s ease;
+}
+.fx-canvas.fade-out { opacity: 0; }
+
+/* Bio text on the Data and Video pages: slightly bigger than the rest (15px) */
+.intro p { font-size: 16.5px; }
