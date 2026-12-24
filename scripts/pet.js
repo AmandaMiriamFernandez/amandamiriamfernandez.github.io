@@ -18,7 +18,7 @@
   // legsA and legsB swap back and forth while running; rest = legs while standing still.
   const CHARACTERS = {
 
-    // The yellow critter (Captured page)
+    // The yellow critter (not used right now)
     critter: {
       pixel: 4,
       colors: { o: '#111', b: '#ffd84d', p: '#ff6b9a' },
@@ -41,7 +41,7 @@
       rest: ['............'],
     },
 
-    // A journalist holding out a newspaper (Data + Writing page)
+    // A journalist holding out a newspaper (not used right now)
     journalist: {
       pixel: 3,
       colors: {
@@ -78,7 +78,7 @@
       rest:  ['...dd..dd..........', '...oo..oo..........'],
     },
 
-    // A video producer with a camera on the shoulder (Video page)
+    // A video producer with a camera on the shoulder (Captured page)
     producer: {
       pixel: 3,
       colors: {
