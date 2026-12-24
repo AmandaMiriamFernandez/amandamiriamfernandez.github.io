@@ -1,6 +1,6 @@
-// Page-opening animation, played once:
+// Background animation, played on repeat:
 // a few faint lines glide along the background grid, dot to dot, behind the page,
-// then fade away.
+// then fade away, and after a short pause start again.
 
 (function () {
   // Skip it for visitors who turned off motion in their computer settings
@@ -15,6 +15,7 @@
   const SPLIT_CHANCE = 0.08;  // chance a line splits in two at a dot
   const TURN_CHANCE = 0.15;   // chance a line turns at a dot (low = neat, straight lines)
   const RUN_TIME = 3500;      // how long the network lines keep running (milliseconds)
+  const PAUSE = 1500;         // wait between one run and the next (milliseconds)
 
   const styles = getComputedStyle(document.body);
   const glow = styles.getPropertyValue('--glow').trim() || 'rgba(255,255,255,0.3)';
@@ -38,6 +39,8 @@
   function randomInt(n) { return Math.floor(Math.random() * n); }
 
   // ======================= The network lines =======================
+  // One run of the animation; it calls itself again when it ends
+  function runNetwork() {
   const net = makeCanvas('network-canvas');
   const ctx = net.ctx;
   ctx.strokeStyle = glow;
@@ -120,7 +123,11 @@
     } else {
       net.canvas.classList.add('fade-out');
       setTimeout(() => net.canvas.remove(), 800);
+      setTimeout(runNetwork, 800 + PAUSE); // start the next run
     }
   }
   requestAnimationFrame(networkFrame);
+  }
+
+  runNetwork();
 })();

@@ -204,3 +204,58 @@ body { background-attachment: fixed; isolation: isolate; }
 
 /* Bio text on the Data and Video pages: slightly bigger than the rest (15px) */
 .intro p { font-size: 16.5px; }
+
+/* ---------- Footer pet (see scripts/pet.js) ----------
+   A little pixel pet stands on top of the footer bar. */
+.site-footer { position: relative; }
+body { overflow-x: clip; }   /* no sideways scrollbar while the pet waits off-screen */
+.pet {
+  position: absolute;
+  bottom: 100%;              /* feet on the top edge of the footer */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.pet.hop { animation: pet-hop 0.4s ease-out; }
+.pet.facing-right svg { transform: scaleX(-1); }   /* mirror when running right */
+@keyframes pet-hop {
+  50% { transform: translateY(-14px); }
+}
+.pet-heart {
+  position: absolute;
+  bottom: calc(100% + 40px);
+  color: #ff6b9a;
+  font-size: 16px;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: pet-heart 1s ease-out forwards;
+}
+@keyframes pet-heart {
+  to { transform: translate(-50%, -24px); opacity: 0; }
+}
+
+/* ---------- Video page opening: crumpled paper clip (see scripts/paper-open.js) ---------- */
+.paper-intro {
+  position: fixed;
+  inset: 0;
+  z-index: -1;            /* behind the page's words, so they can appear on the paper */
+  background: #000;
+  overflow: hidden;
+}
+.paper-intro video {
+  position: absolute;     /* the script sets its size and place as the paper spreads */
+  max-width: none;        /* let it grow bigger than the screen (Tailwind caps videos at 100%) */
+}
+/* While it plays: black page, and the words fade in as the paper spreads */
+body.intro-playing { background: #000; }
+body.intro-playing > :not(.paper-intro) {
+  opacity: var(--reveal, 0);
+  transition: opacity 0.3s ease;
+}
+
+/* Video page: crumpled paper background (a still of the clip's last frame) */
+.paper-page {
+  background: url(../assets/paper-bg.jpg) center / cover fixed;
+}
