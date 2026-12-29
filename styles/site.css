@@ -95,7 +95,7 @@ body {
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: auto;
-  background: var(--accent);
+  background: #6b2fa0;   /* darker shade of the site purple */
   color: #fff;
   font-size: 11px;
   display: flex;
